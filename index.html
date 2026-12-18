@@ -1,0 +1,993 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pembelajaran Interaktif — Hukum Mendel (IPA Kelas IX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-light: #ede9fe;
+      --primary-soft: #f5f3ff;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --warm: #d97706;
+      --warm-light: #fef3c7;
+      --bg: #f8f7fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(109, 40, 217, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #0d9488 100%);
+      color: white;
+      padding: 40px 20px 56px;
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      opacity: 0.94;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Container & Cards */
+    main {
+      max-width: 1020px;
+      margin: -26px auto 0;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(109, 40, 217, 0.08);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-num.teal { background: var(--accent); }
+    .step-num.warm { background: var(--warm); }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .tag.teal { background: var(--accent-light); color: #0f766e; }
+    .tag.warm { background: var(--warm-light); color: #b45309; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    /* Callout & Buttons */
+    .callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin: 14px 0;
+    }
+
+    .callout.teal {
+      background: #f0fdfa;
+      border-left-color: var(--accent);
+    }
+
+    .callout.warm {
+      background: #fffbeb;
+      border-left-color: var(--warm);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+    }
+    .btn-primary:hover { background: #5b21b6; }
+
+    .btn-teal {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .btn-teal:hover { background: #0f766e; }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    /* Prompt Grid */
+    .prompt-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .prompt-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .prompt-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Simulation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: white;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+      background: var(--primary-soft);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .control-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #c4b5fd;
+      background: white;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .punnett-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table.punnett {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    table.punnett th,
+    table.punnett td {
+      border: 1.5px solid #d1d5db;
+      padding: 10px 8px;
+      min-width: 78px;
+    }
+
+    table.punnett th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    table.punnett td.gamete-col {
+      background: var(--accent-light);
+      color: #0f766e;
+      font-weight: 800;
+    }
+
+    .pea-dot {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-bottom: 4px;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .pea-yellow { background: #facc15; }
+    .pea-green { background: #22c55e; }
+    .pea-round { border-radius: 50%; }
+    .pea-wrinkled { border-radius: 4px; transform: rotate(15deg); border-style: dashed; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .result-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .result-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .result-item:last-child { border-bottom: none; }
+
+    /* Quiz Styles */
+    .quiz-item {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+
+    .quiz-opt:hover { background: var(--primary-soft); }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .quiz-feedback.correct { color: #0f766e; display: block; }
+    .quiz-feedback.wrong { color: #b91c1c; display: block; }
+
+    #quizScoreBox {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      display: none;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    /* Accordion Concept Summary */
+    details {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+
+    details .details-body {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-row">
+      <span class="badge">IPA SMP Kelas IX · Fase D</span>
+      <span class="badge">Discovery Learning</span>
+      <span class="badge">Mindful · Meaningful · Joyful</span>
+    </div>
+    <h1>Portal Interaktif Hukum Mendel</h1>
+    <p>Eksplorasi pewarisan sifat secara aktif melalui video pemantik, simulasi persilangan monohibrid &amp; dihibrid, diskusi kelompok Padlet, dan kuis interaktif.</p>
+  </header>
+
+  <nav class="nav-bar" aria-label="Navigasi Tahapan">
+    <div class="nav-inner">
+      <a class="nav-link" href="#tahap1">1. Stimulus</a>
+      <a class="nav-link" href="#tahap2">2. Masalah</a>
+      <a class="nav-link" href="#tahap3">3–4. Simulasi &amp; Data</a>
+      <a class="nav-link" href="#tahap5">5. Pembuktian &amp; Kuis</a>
+      <a class="nav-link" href="#tahap6">6. Kesimpulan &amp; Refleksi</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- TAHAP 1: STIMULUS (EDPUZZLE) -->
+    <section id="tahap1" class="card">
+      <div class="step-header">
+        <div class="step-title-group">
+          <div class="step-num">1</div>
+          <h2>Pemberian Stimulus (Edpuzzle)</h2>
+        </div>
+        <div class="tag-group">
+          <span class="tag">Mindful Learning</span>
+          <span class="tag warm">± 8 Menit</span>
+        </div>
+      </div>
+      <p class="subtitle">Amati fenomena variasi sifat dan percobaan kacang ercis Gregor Mendel pada video interaktif di bawah ini, lalu jawab pertanyaan prediksi yang muncul di tengah video.</p>
+
+      <div class="prompt-list">
+        <div class="prompt-box">
+          <strong>Pertanyaan Prediksi 1 (~00:18)</strong>
+          Menurut dugaanmu, kenapa warna hijau seolah "menghilang" pada hasil persilangan awal? Apakah sifat itu benar-benar hilang atau masih tersembunyi?
+        </div>
+        <div class="prompt-box">
+          <strong>Pertanyaan Prediksi 2 (~00:55)</strong>
+          Jika warna dan bentuk biji disilangkan bersamaan, menurutmu apakah sifat keduanya akan selalu menempel bersama atau bisa menghasilkan kombinasi baru?
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a id="edpuzzleBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          ▶ Buka Video Edpuzzle (WDK Edubio)
+        </a>
+        <a class="btn btn-outline" href="https://youtu.be/P-GoIVJqtQ8" target="_blank" rel="noopener">
+          Tonton di YouTube (Cadangan)
+        </a>
+      </div>
+    </section>
+
+    <!-- TAHAP 2: PERUMUSAN MASALAH (PADLET) -->
+    <section id="tahap2" class="card">
+      <div class="step-header">
+        <div class="step-title-group">
+          <div class="step-num teal">2</div>
+          <h2>Perumusan Masalah (Padlet)</h2>
+        </div>
+        <div class="tag-group">
+          <span class="tag teal">Meaningful Learning</span>
+          <span class="tag warm">± 8 Menit</span>
+        </div>
+      </div>
+      <p class="subtitle">Bentuk kelompok berisi <strong>4–5 orang</strong>. Diskusikan stimulus yang baru saja kalian amati, lalu tuliskan pertanyaan masalah kelompok kalian di <strong>Kolom 1 Padlet</strong> terkait pewarisan alel dominan–resesif serta rasio keturunan monohibrid dan dihibrid.</p>
+
+      <div class="callout teal">
+        <strong>Contoh pertanyaan pemandu:</strong> Bagaimana perbandingan fenotipe keturunan jika dua individu heterozigot disilangkan? Apakah dua sifat berbeda selalu diwariskan bersama?
+      </div>
+
+      <div class="btn-row">
+        <a id="padletBtn1" class="btn btn-teal" href="#" target="_blank" rel="noopener">
+          📝 Buka Padlet — Kolom 1: Rumusan Masalah
+        </a>
+      </div>
+    </section>
+
+    <!-- TAHAP 3 & 4: PENGUMPULAN & PENGOLAHAN DATA (SIMULASI) -->
+    <section id="tahap3" class="card">
+      <div class="step-header">
+        <div class="step-title-group">
+          <div class="step-num warm">3–4</div>
+          <h2>Simulasi Persilangan &amp; Pengolahan Data</h2>
+        </div>
+        <div class="tag-group">
+          <span class="tag">Meaningful &amp; Joyful</span>
+          <span class="tag warm">± 26 Menit</span>
+        </div>
+      </div>
+      <p class="subtitle">Atur pasangan alel induk pada simulasi persilangan <strong>Monohibrid</strong> dan <strong>Dihibrid</strong>. Catat hasil genotipe serta fenotipe yang muncul di <strong>buku catatan kelompok</strong>, lalu hitung rasio dan persentasenya untuk dibandingkan dengan dugaan awal kalian!</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('mono', this)">Persilangan Monohibrid (1 Sifat Beda)</button>
+        <button class="tab-btn" onclick="switchTab('di', this)">Persilangan Dihibrid (2 Sifat Beda)</button>
+      </div>
+
+      <!-- TAB MONOHIBRID -->
+      <div id="tab-mono" class="tab-panel active">
+        <div class="sim-controls">
+          <div class="control-group">
+            <label for="monoP1">Induk 1 (P₁) — Warna Biji</label>
+            <select id="monoP1" onchange="runMono()">
+              <option value="KK">KK (Kuning homozigot dominan)</option>
+              <option value="Kk" selected>Kk (Kuning heterozigot)</option>
+              <option value="kk">kk (Hijau homozigot resesif)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="monoP2">Induk 2 (P₂) — Warna Biji</label>
+            <select id="monoP2" onchange="runMono()">
+              <option value="KK">KK (Kuning homozigot dominan)</option>
+              <option value="Kk" selected>Kk (Kuning heterozigot)</option>
+              <option value="kk">kk (Hijau homozigot resesif)</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">
+          <strong>Keterangan Alel:</strong> <code>K</code> = Kuning (dominan), <code>k</code> = Hijau (resesif).
+        </p>
+
+        <div class="punnett-wrap" id="monoTableWrap"></div>
+        <div class="result-grid" id="monoResults"></div>
+      </div>
+
+      <!-- TAB DIHIBRID -->
+      <div id="tab-di" class="tab-panel">
+        <div class="sim-controls">
+          <div class="control-group">
+            <label for="diP1">Induk 1 (P₁) — Bentuk &amp; Warna Biji</label>
+            <select id="diP1" onchange="runDi()">
+              <option value="BBKK">BBKK (Bulat Kuning)</option>
+              <option value="BbKk" selected>BbKk (Bulat Kuning heterozigot)</option>
+              <option value="BBkk">BBkk (Bulat Hijau)</option>
+              <option value="bbKK">bbKK (Keriput Kuning)</option>
+              <option value="bbkk">bbkk (Keriput Hijau)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="diP2">Induk 2 (P₂) — Bentuk &amp; Warna Biji</label>
+            <select id="diP2" onchange="runDi()">
+              <option value="BBKK">BBKK (Bulat Kuning)</option>
+              <option value="BbKk" selected>BbKk (Bulat Kuning heterozigot)</option>
+              <option value="BBkk">BBkk (Bulat Hijau)</option>
+              <option value="bbKK">bbKK (Keriput Kuning)</option>
+              <option value="bbkk">bbkk (Keriput Hijau)</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">
+          <strong>Keterangan Alel:</strong> <code>B</code> = Bulat (dominan), <code>b</code> = Keriput (resesif) &nbsp;|&nbsp; <code>K</code> = Kuning (dominan), <code>k</code> = Hijau (resesif).
+        </p>
+
+        <div class="punnett-wrap" id="diTableWrap"></div>
+        <div class="result-grid" id="diResults"></div>
+      </div>
+
+      <div class="callout warm">
+        <strong>Tugas Pengolahan Data (Tahap 4):</strong> Bandingkan rasio hasil simulasi kelompok kalian dengan dugaan awal di Tahap 1–2, lalu unggah ringkasan hasil analisis ke <strong>Padlet — Kolom 2</strong>.
+      </div>
+      <div class="btn-row">
+        <a id="padletBtn2" class="btn btn-teal" href="#" target="_blank" rel="noopener">
+          📊 Kirim Hasil Analisis ke Padlet (Kolom 2)
+        </a>
+      </div>
+    </section>
+
+    <!-- TAHAP 5: PEMBUKTIAN & KUIS INTERAKTIF -->
+    <section id="tahap5" class="card">
+      <div class="step-header">
+        <div class="step-title-group">
+          <div class="step-num">5</div>
+          <h2>Pembuktian &amp; Kuis Interaktif</h2>
+        </div>
+        <div class="tag-group">
+          <span class="tag">Meaningful Learning</span>
+          <span class="tag warm">± 10 Menit</span>
+        </div>
+      </div>
+      <p class="subtitle">Presentasikan hasil analisis kelompok kalian, lalu uji pemahaman individu melalui kuis singkat di bawah ini.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkQuiz()">✔ Cek Skor &amp; Pembahasan</button>
+        <button class="btn btn-outline" onclick="resetQuiz()">↺ Ulangi Kuis</button>
+      </div>
+      <div id="quizScoreBox"></div>
+    </section>
+
+    <!-- TAHAP 6 & PENUTUP: KESIMPULAN & REFLEKSI -->
+    <section id="tahap6" class="card">
+      <div class="step-header">
+        <div class="step-title-group">
+          <div class="step-num teal">6</div>
+          <h2>Penarikan Kesimpulan &amp; Refleksi</h2>
+        </div>
+        <div class="tag-group">
+          <span class="tag teal">Mindful · Meaningful · Joyful</span>
+          <span class="tag warm">± 18 Menit</span>
+        </div>
+      </div>
+      <p class="subtitle">Setelah presentasi dan penguatan dari guru, buka ringkasan konsep di bawah ini untuk memastikan temuan kelompok kalian sudah tepat, lalu tuliskan kesimpulan dan refleksi di <strong>Padlet — Kolom 3</strong>.</p>
+
+      <details>
+        <summary>🔎 Buka Penguatan Konsep Hukum Mendel (Klik setelah selesai simulasi)</summary>
+        <div class="details-body">
+          <p style="margin-bottom:8px;"><strong>• Hukum I Mendel (Segregasi Bebas):</strong> Pada saat pembentukan gamet, pasangan alel akan memisah secara bebas. Pada persilangan monohibrid sesama heterozigot (<code>Kk × Kk</code>), dihasilkan rasio genotipe <strong>1 : 2 : 1</strong> dan rasio fenotipe <strong>3 : 1</strong>.</p>
+          <p style="margin-bottom:8px;"><strong>• Hukum II Mendel (Asortasi Bebas):</strong> Alel dari dua sifat berbeda akan bergabung kembali secara bebas saat pembentukan gamet. Pada persilangan dihibrid sesama heterozigot (<code>BbKk × BbKk</code>), dihasilkan rasio fenotipe <strong>9 : 3 : 3 : 1</strong>.</p>
+          <p><strong>• Istilah Kunci:</strong> Alel dominan (huruf besar) menutupi sifat alel resesif (huruf kecil). <em>Genotipe</em> adalah susunan gen penyandi sifat, sedangkan <em>fenotipe</em> adalah sifat fisik yang tampak.</p>
+        </div>
+      </details>
+
+      <div class="btn-row">
+        <a id="padletBtn3" class="btn btn-teal" href="#" target="_blank" rel="noopener">
+          💬 Tulis Kesimpulan &amp; Refleksi di Padlet (Kolom 3)
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Portal Pembelajaran Interaktif IPA Kelas IX — Hukum Mendel | Disusun oleh Ikrima Amini (SMPN 1 Kamal)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PENGATURAN LINK EKSTERNAL (Ganti placeholder di bawah dengan link aslimu!)
+    // =========================================================================
+    const CONFIG = {
+      edpuzzleUrl: "https://edpuzzle.com/media/6b2321db730edee69c0e06b7", // 
+      padletUrl: "https://padlet.com/ikrimaamini97/hukum-mendel-ipa-smp-s026ggkbx4zo7qiqefxr"// 
+    };
+
+    document.getElementById("edpuzzleBtn").href = CONFIG.edpuzzleUrl;
+    document.getElementById("padletBtn1").href  = CONFIG.padletUrl;
+    document.getElementById("padletBtn2").href  = CONFIG.padletUrl;
+    document.getElementById("padletBtn3").href  = CONFIG.padletUrl;
+
+    // =========================================================================
+    // NAVIGASI TAB SIMULASI
+    // =========================================================================
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + tabName).classList.add("active");
+    }
+
+    // =========================================================================
+    // SIMULASI MONOHIBRID
+    // =========================================================================
+    function sortAllelePair(a, b) {
+      if (a === b) return a + b;
+      return a === a.toUpperCase() ? a + b : b + a;
+    }
+
+    function runMono() {
+      const p1 = document.getElementById("monoP1").value;
+      const p2 = document.getElementById("monoP2").value;
+      const g1 = [p1[0], p1[1]];
+      const g2 = [p2[0], p2[1]];
+
+      const genoCounts = {};
+      const phenoCounts = { "Kuning": 0, "Hijau": 0 };
+
+      let html = `<table class="punnett"><thead><tr><th>Gamet</th><th>${g2[0]}</th><th>${g2[1]}</th></tr></thead><tbody>`;
+      for (const a of g1) {
+        html += `<tr><td class="gamete-col">${a}</td>`;
+        for (const b of g2) {
+          const geno = sortAllelePair(a, b);
+          const isYellow = geno.includes("K");
+          const pheno = isYellow ? "Kuning" : "Hijau";
+          genoCounts[geno] = (genoCounts[geno] || 0) + 1;
+          phenoCounts[pheno]++;
+          const dotClass = isYellow ? "pea-yellow" : "pea-green";
+          html += `<td><span class="pea-dot ${dotClass} pea-round"></span><br><strong>${geno}</strong><br><small>${pheno}</small></td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      document.getElementById("monoTableWrap").innerHTML = html;
+
+      let genoHtml = `<div class="result-card"><h3>Rasio Genotipe</h3>`;
+      Object.entries(genoCounts).forEach(([k, v]) => {
+        genoHtml += `<div class="result-item"><span><strong>${k}</strong></span><span>${v} dari 4 (${(v/4*100).toFixed(0)}%)</span></div>`;
+      });
+      genoHtml += `</div>`;
+
+      let phenoHtml = `<div class="result-card"><h3>Rasio Fenotipe</h3>`;
+      Object.entries(phenoCounts).forEach(([k, v]) => {
+        if (v > 0) {
+          phenoHtml += `<div class="result-item"><span><strong>${k}</strong></span><span>${v} dari 4 (${(v/4*100).toFixed(0)}%)</span></div>`;
+        }
+      });
+      phenoHtml += `</div>`;
+
+      document.getElementById("monoResults").innerHTML = genoHtml + phenoHtml;
+    }
+
+    // =========================================================================
+    // SIMULASI DIHIBRID
+    // =========================================================================
+    function getDihybridGametes(genotype) {
+      const bAlleles = [genotype[0], genotype[1]];
+      const kAlleles = [genotype[2], genotype[3]];
+      const gametes = [];
+      for (const b of bAlleles) {
+        for (const k of kAlleles) {
+          gametes.push(b + k);
+        }
+      }
+      return gametes;
+    }
+
+    function runDi() {
+      const p1 = document.getElementById("diP1").value;
+      const p2 = document.getElementById("diP2").value;
+      const g1 = getDihybridGametes(p1);
+      const g2 = getDihybridGametes(p2);
+
+      const phenoCounts = {
+        "Bulat Kuning": 0,
+        "Bulat Hijau": 0,
+        "Keriput Kuning": 0,
+        "Keriput Hijau": 0
+      };
+
+      let html = `<table class="punnett"><thead><tr><th>Gamet</th>`;
+      g2.forEach(gam => html += `<th>${gam}</th>`);
+      html += `</tr></thead><tbody>`;
+
+      for (const a of g1) {
+        html += `<tr><td class="gamete-col">${a}</td>`;
+        for (const b of g2) {
+          const bPair = sortAllelePair(a[0], b[0]);
+          const kPair = sortAllelePair(a[1], b[1]);
+          const geno = bPair + kPair;
+          const isRound = bPair.includes("B");
+          const isYellow = kPair.includes("K");
+          const pheno = `${isRound ? "Bulat" : "Keriput"} ${isYellow ? "Kuning" : "Hijau"}`;
+          phenoCounts[pheno]++;
+          const dotColor = isYellow ? "pea-yellow" : "pea-green";
+          const dotShape = isRound ? "pea-round" : "pea-wrinkled";
+          html += `<td><span class="pea-dot ${dotColor} ${dotShape}"></span><br><strong>${geno}</strong><br><small style="font-size:0.72rem;">${pheno}</small></td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      document.getElementById("diTableWrap").innerHTML = html;
+
+      let phenoHtml = `<div class="result-card" style="grid-column: 1 / -1;"><h3>Rasio Fenotipe Keturunan (dari 16 kombinasi)</h3>`;
+      Object.entries(phenoCounts).forEach(([k, v]) => {
+        if (v > 0) {
+          phenoHtml += `<div class="result-item"><span><strong>${k}</strong></span><span>${v} dari 16 (${(v/16*100).toFixed(1)}%)</span></div>`;
+        }
+      });
+      phenoHtml += `</div>`;
+      document.getElementById("diResults").innerHTML = phenoHtml;
+    }
+
+    // =========================================================================
+    // KUIS INTERAKTIF
+    // =========================================================================
+    const quizData = [
+      {
+        q: "1. Sifat fisik yang tampak dan dapat diamati pada makhluk hidup (seperti warna biji kuning atau hijau) disebut …",
+        options: ["Genotipe", "Fenotipe", "Alel", "Kromosom"],
+        answer: 1,
+        explain: "Benar! Fenotipe adalah sifat fisik yang tampak, sedangkan genotipe adalah susunan gen penyandinya."
+      },
+      {
+        q: "2. Jika alel kuning (K) dominan terhadap hijau (k), bagaimana fenotipe dari individu bergenotipe Kk?",
+        options: ["Hijau", "Kuning kehijauan", "Kuning", "Putih"],
+        answer: 2,
+        explain: "Benar! Karena K dominan terhadap k, sifat kuning akan menutupi sifat hijau pada kondisi heterozigot (Kk)."
+      },
+      {
+        q: "3. Pada persilangan monohibrid sesama heterozigot (Kk × Kk), berapakah perbandingan fenotipe keturunan F₂?",
+        options: ["1 : 1", "2 : 2", "3 : 1", "9 : 3 : 3 : 1"],
+        answer: 2,
+        explain: "Benar! Kk × Kk menghasilkan KK, Kk, Kk (3 Kuning) dan kk (1 Hijau), jadi rasionya 3 : 1."
+      },
+      {
+        q: "4. Hukum I Mendel dikenal juga sebagai hukum …",
+        options: ["Segregasi bebas", "Asortasi bebas", "Dominansi penuh", "Kromosom homolog"],
+        answer: 0,
+        explain: "Benar! Hukum I Mendel adalah Hukum Segregasi Bebas (pemisahan pasangan alel saat pembentukan gamet)."
+      },
+      {
+        q: "5. Pada persilangan dihibrid sesama heterozigot (BbKk × BbKk), rasio fenotipe F₂ yang terbentuk adalah …",
+        options: ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "4 : 4 : 4 : 4"],
+        answer: 2,
+        explain: "Benar! Sesuai Hukum II Mendel (Asortasi Bebas), BbKk × BbKk menghasilkan rasio fenotipe 9 : 3 : 3 : 1."
+      },
+      {
+        q: "6. Individu dengan pasangan alel yang berbeda, seperti Bb atau Kk, disebut …",
+        options: ["Homozigot dominan", "Homozigot resesif", "Heterozigot", "Galur murni"],
+        answer: 2,
+        explain: "Benar! Pasangan alel yang berbeda (satu dominan dan satu resesif) disebut heterozigot."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <label class="quiz-opt">
+                <input type="radio" name="q${idx}" value="${oIdx}">
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="quiz-feedback" id="fb${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkQuiz() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const fb = document.getElementById(`fb${idx}`);
+        if (!selected) {
+          fb.className = "quiz-feedback wrong";
+          fb.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        } else if (parseInt(selected.value) === item.answer) {
+          score++;
+          fb.className = "quiz-feedback correct";
+          fb.textContent = "✔ " + item.explain;
+        } else {
+          fb.className = "quiz-feedback wrong";
+          fb.textContent = "✘ Kurang tepat. Jawaban yang benar: " + item.options[item.answer];
+        }
+      });
+      const box = document.getElementById("quizScoreBox");
+      box.style.display = "block";
+      box.textContent = `Skor Kuis Kamu: ${score} / ${quizData.length} (${Math.round(score / quizData.length * 100)}%)`;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quizContainer input[type="radio"]').forEach(el => el.checked = false);
+      document.querySelectorAll('.quiz-feedback').forEach(el => {
+        el.className = "quiz-feedback";
+        el.textContent = "";
+      });
+      document.getElementById("quizScoreBox").style.display = "none";
+    }
+
+    // Inisialisasi awal
+    runMono();
+    runDi();
+    renderQuiz();
+  </script>
+</body>
+</html></pre>
+        </body>
+    </html>
