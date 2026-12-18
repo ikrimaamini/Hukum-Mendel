@@ -12,25 +12,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #7c3aed;
-      --primary-dark: #5b21b6;
-      --primary-soft: #f5f3ff;
-      --secondary: #10b981;
-      --secondary-soft: #d1fae5;
-      --accent: #f59e0b;
-      --accent-soft: #fef3c7;
-      --pink: #ec4899;
-      --pink-soft: #fce7f3;
-      --sky: #0ea5e9;
-      --sky-soft: #e0f2fe;
-      --bg: #fffdf7;
+      --ungu-deep: #4c1d95;
+      --ungu: #7c3aed;
+      --ungu-mid: #9333ea;
+      --ungu-soft: #f5f3ff;
+      --lilac: #ddd6fe;
+      --lavender: #ede9fe;
+      --magenta: #d946ef;
+      --mint: #34d399;
+      --mint-soft: #d1fae5;
+      --pea-yellow: #fde047;
+      --pea-green: #4ade80;
+      --bg: #faf5ff;
       --card: #ffffff;
-      --ink: #272343;
-      --muted: #5c577a;
-      --border: #272343;
-      --shadow-comic: 5px 5px 0px #272343;
-      --shadow-sm: 3px 3px 0px #272343;
-      --radius: 24px;
+      --ink: #2e1065;
+      --muted: #6b21a8;
+      --border: #2e1065;
+      --shadow-comic: 5px 5px 0px #2e1065;
+      --shadow-sm: 3px 3px 0px #2e1065;
+      --radius: 26px;
     }
 
     * {
@@ -47,26 +47,48 @@
       font-family: 'Nunito', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(#e9d5ff 1.5px, transparent 1.5px),
-        radial-gradient(#a7f3d0 1.5px, var(--bg) 1.5px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+        radial-gradient(#d8b4fe 1.6px, transparent 1.6px),
+        radial-gradient(#f0abfc 1.4px, var(--bg) 1.4px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
       color: var(--ink);
       line-height: 1.6;
-      padding-bottom: 72px;
+      padding-bottom: 80px;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .font-toon, .nav-link, .btn, .tab-btn, .badge {
+    h1, h2, h3, .nav-link, .btn, .tab-btn, .badge, summary {
       font-family: 'Fredoka', 'Nunito', sans-serif;
     }
 
-    /* Floating SVG stickers */
+    /* Animations */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.04); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0.4; }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes podBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Hero */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 48%, #14b8a6 100%);
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 48%, #a855f7 80%, #c084fc 100%);
       color: #fff;
-      padding: 44px 20px 68px;
+      padding: 46px 20px 72px;
       text-align: center;
       border-bottom: 4px solid var(--border);
       overflow: hidden;
@@ -75,17 +97,13 @@
     .sticker-float {
       position: absolute;
       pointer-events: none;
-      filter: drop-shadow(3px 3px 0px var(--border));
-      animation: floaty 4.5s ease-in-out infinite;
+      filter: drop-shadow(3px 4px 0px var(--border));
+      animation: floaty 4.2s ease-in-out infinite;
+      z-index: 1;
     }
-    .sticker-1 { top: 18px; left: 4%; width: 78px; animation-delay: 0s; }
-    .sticker-2 { bottom: 26px; right: 5%; width: 88px; animation-delay: 1.2s; }
-    .sticker-3 { top: 26px; right: 8%; width: 64px; animation-delay: 0.6s; }
-
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-9px) rotate(4deg); }
-    }
+    .sticker-pod-left { top: 14px; left: 3%; width: 118px; animation-delay: 0s; }
+    .sticker-pod-right { bottom: 18px; right: 3%; width: 126px; animation-delay: 1.1s; }
+    .sticker-star { top: 24px; right: 11%; width: 64px; animation: wiggle 2.8s ease-in-out infinite; }
 
     .badge-row {
       display: flex;
@@ -98,55 +116,55 @@
     }
 
     .badge {
-      background: #fef08a;
+      background: var(--lavender);
       color: var(--ink);
       border: 2.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
-      font-size: 0.84rem;
+      box-shadow: 2.5px 2.5px 0px var(--border);
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
+      animation: wiggle 3.6s ease-in-out infinite;
     }
-
-    .badge:nth-child(2) { background: #a7f3d0; }
-    .badge:nth-child(3) { background: #fbcfe8; }
+    .badge:nth-child(2) { background: #f3e8ff; animation-delay: 0.5s; }
+    .badge:nth-child(3) { background: #fae8ff; animation-delay: 1s; }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(2rem, 5vw, 3.1rem);
       font-weight: 700;
       color: #fff;
-      text-shadow: 3px 3px 0px var(--border);
-      margin-bottom: 10px;
+      text-shadow: 3.5px 3.5px 0px var(--border);
+      margin-bottom: 12px;
       position: relative;
       z-index: 2;
     }
 
     .hero p {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
-      font-size: 1.04rem;
-      font-weight: 600;
-      background: rgba(39, 35, 67, 0.25);
-      border: 2px solid rgba(255,255,255,0.45);
-      padding: 10px 18px;
-      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: rgba(46, 16, 101, 0.34);
+      border: 2.5px solid rgba(243, 232, 255, 0.7);
+      padding: 11px 20px;
+      border-radius: 20px;
       position: relative;
       z-index: 2;
     }
 
-    /* Sticky Toon Nav */
+    /* Sticky Nav */
     .nav-bar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #fffdf7;
-      border-bottom: 3px solid var(--border);
+      background: #f5f3ff;
+      border-bottom: 3.5px solid var(--border);
       padding: 10px 14px;
-      box-shadow: 0 4px 0 rgba(39, 35, 67, 0.08);
+      box-shadow: 0 4px 0 rgba(46, 16, 101, 0.12);
     }
 
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       gap: 8px;
@@ -165,19 +183,19 @@
       border-radius: 999px;
       background: #fff;
       border: 2.5px solid var(--border);
-      box-shadow: 2px 2px 0px var(--border);
+      box-shadow: 2.5px 2.5px 0px var(--border);
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .nav-link:hover {
-      background: #fef08a;
-      transform: translate(-1px, -1px);
+      background: var(--lavender);
+      transform: translate(-1.5px, -1.5px);
     }
 
-    /* Main Container */
+    /* Main */
     main {
-      max-width: 1040px;
-      margin: -30px auto 0;
+      max-width: 1060px;
+      margin: -32px auto 0;
       padding: 0 18px;
       display: flex;
       flex-direction: column;
@@ -186,14 +204,14 @@
       z-index: 5;
     }
 
-    /* Comic Cards */
+    /* Cards */
     .card {
       background: var(--card);
       border-radius: var(--radius);
       padding: 26px;
-      border: 3px solid var(--border);
+      border: 3.5px solid var(--border);
       box-shadow: var(--shadow-comic);
-      position: relative;
+      transition: transform 0.2s ease;
     }
 
     .step-header {
@@ -212,23 +230,24 @@
     }
 
     .mascot-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
       border: 3px solid var(--border);
       box-shadow: var(--shadow-sm);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: #fef08a;
+      background: var(--lavender);
+      animation: podBounce 3s ease-in-out infinite;
     }
-    .mascot-badge.mint { background: #a7f3d0; }
-    .mascot-badge.peach { background: #fed7aa; }
+    .mascot-badge.mint { background: #ddd6fe; }
+    .mascot-badge.peach { background: #f3e8ff; }
     .mascot-badge.lilac { background: #e9d5ff; }
-    .mascot-badge.pink { background: #fbcfe8; }
+    .mascot-badge.pink { background: #fae8ff; }
 
     h2 {
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -240,38 +259,36 @@
     }
 
     .tag {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
       border: 2px solid var(--border);
-      background: var(--primary-soft);
-      color: var(--primary-dark);
+      background: var(--lavender);
+      color: var(--ink);
     }
-    .tag.mint { background: var(--secondary-soft); color: #065f46; }
-    .tag.peach { background: var(--accent-soft); color: #92400e; }
-    .tag.pink { background: var(--pink-soft); color: #9d174d; }
+    .tag.mint { background: var(--mint-soft); color: #065f46; }
+    .tag.peach { background: #fae8ff; color: #701a75; }
 
     .subtitle {
       color: var(--muted);
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 16px;
     }
 
-    /* Callouts */
+    /* Callout */
     .callout {
       border: 2.5px solid var(--border);
       box-shadow: var(--shadow-sm);
       padding: 14px 18px;
       border-radius: 18px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       margin: 14px 0;
-      background: var(--sky-soft);
+      background: var(--ungu-soft);
     }
-    .callout.mint { background: var(--secondary-soft); }
-    .callout.peach { background: var(--accent-soft); }
+    .callout.mint { background: #f3e8ff; }
 
     /* Buttons */
     .btn-row {
@@ -288,7 +305,7 @@
       gap: 8px;
       text-decoration: none;
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 600;
       padding: 11px 20px;
       border-radius: 16px;
@@ -307,12 +324,12 @@
       box-shadow: 1px 1px 0px var(--border);
     }
 
-    .btn-primary { background: #a78bfa; color: #fff; text-shadow: 1.5px 1.5px 0 var(--border); }
-    .btn-mint { background: #34d399; color: var(--ink); }
-    .btn-sun { background: #fde047; color: var(--ink); }
+    .btn-primary { background: #7c3aed; color: #fff; text-shadow: 1.5px 1.5px 0 var(--border); }
+    .btn-mint { background: #c084fc; color: var(--ink); }
+    .btn-sun { background: #e9d5ff; color: var(--ink); }
     .btn-outline { background: #fff; color: var(--ink); }
 
-    /* Prompt boxes */
+    /* Prompts */
     .prompt-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -321,20 +338,20 @@
     }
 
     .prompt-box {
-      background: #fffbeb;
+      background: #faf5ff;
       border: 2.5px solid var(--border);
       box-shadow: var(--shadow-sm);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 15px 17px;
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
     .prompt-box strong {
       display: inline-block;
-      background: #fbcfe8;
+      background: #ddd6fe;
       border: 2px solid var(--border);
-      padding: 2px 10px;
+      padding: 2px 11px;
       border-radius: 999px;
       font-family: 'Fredoka', sans-serif;
       font-size: 0.8rem;
@@ -350,7 +367,7 @@
     }
 
     .tab-btn {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 600;
       padding: 10px 18px;
       border-radius: 16px;
@@ -363,31 +380,33 @@
     }
 
     .tab-btn.active {
-      background: #fde047;
+      background: #c084fc;
+      color: #fff;
+      text-shadow: 1.5px 1.5px 0 var(--border);
       transform: translate(-1px, -1px);
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active { display: block; animation: popIn 0.25s ease; }
 
     /* Controls */
     .sim-controls {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
-      background: #f5f3ff;
+      margin-bottom: 16px;
+      background: #f3e8ff;
       border: 2.5px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
     }
 
     .control-group label {
       display: block;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       margin-bottom: 6px;
-      color: var(--primary-dark);
+      color: var(--ink);
     }
 
     .control-group select {
@@ -398,67 +417,114 @@
       background: #fff;
       font-family: 'Nunito', sans-serif;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
       box-shadow: 2px 2px 0px var(--border);
+      cursor: pointer;
+    }
+
+    .sim-helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     /* Punnett Table */
     .punnett-wrap {
+      width: 100%;
       overflow-x: auto;
-      margin: 16px 0;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      padding-bottom: 6px;
     }
 
     table.punnett {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       border-collapse: separate;
-      border-spacing: 6px;
+      border-spacing: 7px;
       text-align: center;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     table.punnett th,
     table.punnett td {
       border: 2.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 10px 8px;
-      min-width: 82px;
+      min-width: 86px;
       background: #fff;
-      box-shadow: 2px 2px 0px var(--border);
+      box-shadow: 2.5px 2.5px 0px var(--border);
+      vertical-align: middle;
     }
 
     table.punnett th {
-      background: #e9d5ff;
+      background: #ddd6fe;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
     table.punnett td.gamete-col {
-      background: #a7f3d0;
+      background: #e9d5ff;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
-    /* Cartoon Pea SVG wrapper */
+    table.punnett td.cell-btn {
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    table.punnett td.cell-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: #faf5ff;
+    }
+
+    table.punnett td.cell-btn.active-cell {
+      background: #f3e8ff;
+      outline: 3px solid #7c3aed;
+      transform: scale(1.05);
+    }
+
     .pea-svg {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       display: block;
       margin: 0 auto 3px;
+      animation: wiggle 3.2s ease-in-out infinite;
     }
 
+    .cell-inspector {
+      display: none;
+      background: #faf5ff;
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      animation: popIn 0.2s ease;
+    }
+    .cell-inspector.show { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    /* Results */
     .result-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .result-card {
-      background: #fffdf7;
+      background: #fff;
       border: 2.5px solid var(--border);
       box-shadow: var(--shadow-sm);
       border-radius: 20px;
@@ -466,9 +532,9 @@
     }
 
     .result-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       margin-bottom: 10px;
-      color: var(--primary-dark);
+      color: var(--ungu-deep);
     }
 
     .result-item {
@@ -476,15 +542,15 @@
       justify-content: space-between;
       align-items: center;
       padding: 7px 0;
-      border-bottom: 2px dashed #e5e7eb;
+      border-bottom: 2px dashed #e9d5ff;
       font-size: 0.94rem;
-      font-weight: 700;
+      font-weight: 800;
     }
     .result-item:last-child { border-bottom: none; }
 
     /* Quiz */
     .quiz-item {
-      background: #fffdf7;
+      background: #faf5ff;
       border: 2.5px solid var(--border);
       box-shadow: var(--shadow-sm);
       border-radius: 20px;
@@ -494,7 +560,7 @@
 
     .quiz-q {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       margin-bottom: 10px;
     }
 
@@ -518,12 +584,12 @@
     }
 
     .quiz-opt:hover {
-      background: #fef08a;
-      transform: translateX(2px);
+      background: #ede9fe;
+      transform: translateX(3px);
     }
 
     .quiz-opt input {
-      accent-color: var(--primary);
+      accent-color: var(--ungu);
       width: 18px;
       height: 18px;
     }
@@ -537,7 +603,7 @@
       border-radius: 12px;
       border: 2px solid var(--border);
     }
-    .quiz-feedback.correct { background: #d1fae5; color: #065f46; display: block; }
+    .quiz-feedback.correct { background: var(--mint-soft); color: #065f46; display: block; }
     .quiz-feedback.wrong { background: #fee2e2; color: #991b1b; display: block; }
 
     #quizScoreBox {
@@ -546,7 +612,7 @@
       border-radius: 20px;
       border: 3px solid var(--border);
       box-shadow: var(--shadow-comic);
-      background: #fef08a;
+      background: #ede9fe;
       font-family: 'Fredoka', sans-serif;
       display: none;
       text-align: center;
@@ -564,23 +630,22 @@
     }
 
     summary {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       cursor: pointer;
-      color: var(--primary-dark);
+      color: var(--ungu-deep);
     }
 
     details .details-body {
       margin-top: 12px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     footer {
       text-align: center;
-      margin-top: 40px;
+      margin-top: 42px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--muted);
       padding: 0 16px;
     }
@@ -588,41 +653,44 @@
 </head>
 <body>
 
-  <!-- HERO KARTUN -->
+  <!-- HERO UNGU + KACANG ERCIS KARTUN -->
   <header class="hero">
-    <!-- Stiker Kacang Ercis Kuning Lucu -->
-    <svg class="sticker-float sticker-1" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="52" r="38" fill="#fde047" stroke="#272343" stroke-width="5"/>
-      <circle cx="37" cy="46" r="5" fill="#272343"/>
-      <circle cx="63" cy="46" r="5" fill="#272343"/>
-      <circle cx="39" cy="44" r="1.8" fill="#fff"/>
-      <circle cx="65" cy="44" r="1.8" fill="#fff"/>
-      <path d="M38 60 Q50 72 62 60" fill="none" stroke="#272343" stroke-width="4.5" stroke-linecap="round"/>
-      <ellipse cx="27" cy="56" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
-      <ellipse cx="73" cy="56" rx="6" ry="3.5" fill="#f472b6" opacity="0.7"/>
+    <!-- Polong Kacang Ercis Kiri -->
+    <svg class="sticker-float sticker-pod-left" viewBox="0 0 140 90" aria-hidden="true">
+      <path d="M12 48 C18 14, 118 14, 130 46 C118 78, 18 78, 12 48 Z" fill="#a855f7" stroke="#2e1065" stroke-width="5"/>
+      <circle cx="42" cy="46" r="14" fill="#fde047" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="72" cy="46" r="14" fill="#4ade80" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="102" cy="46" r="14" fill="#fde047" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="38" cy="44" r="2.3" fill="#2e1065"/><circle cx="46" cy="44" r="2.3" fill="#2e1065"/>
+      <path d="M39 50 Q42 54 45 50" fill="none" stroke="#2e1065" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="68" cy="44" r="2.3" fill="#2e1065"/><circle cx="76" cy="44" r="2.3" fill="#2e1065"/>
+      <path d="M69 50 Q72 54 75 50" fill="none" stroke="#2e1065" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="98" cy="44" r="2.3" fill="#2e1065"/><circle cx="106" cy="44" r="2.3" fill="#2e1065"/>
+      <path d="M99 50 Q102 54 105 50" fill="none" stroke="#2e1065" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
 
-    <!-- Stiker Bintang -->
-    <svg class="sticker-float sticker-3" viewBox="0 0 80 80" aria-hidden="true">
-      <polygon points="40,6 49,28 73,30 55,46 60,70 40,57 20,70 25,46 7,30 31,28" fill="#fbcfe8" stroke="#272343" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Bintang Ungu -->
+    <svg class="sticker-float sticker-star" viewBox="0 0 80 80" aria-hidden="true">
+      <polygon points="40,6 49,28 73,30 55,46 60,70 40,57 20,70 25,46 7,30 31,28" fill="#f3e8ff" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/>
     </svg>
 
-    <!-- Stiker Kacang Ercis Hijau Lucu -->
-    <svg class="sticker-float sticker-2" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="52" r="38" fill="#4ade80" stroke="#272343" stroke-width="5"/>
-      <circle cx="37" cy="46" r="5" fill="#272343"/>
-      <circle cx="63" cy="46" r="5" fill="#272343"/>
-      <path d="M39 62 Q50 71 61 62" fill="none" stroke="#272343" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M32 35 L43 39 M68 35 L57 39" stroke="#272343" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Polong Kacang Ercis Kanan -->
+    <svg class="sticker-float sticker-pod-right" viewBox="0 0 140 90" aria-hidden="true">
+      <path d="M10 46 C22 14, 122 14, 128 48 C122 78, 22 78, 10 46 Z" fill="#7c3aed" stroke="#2e1065" stroke-width="5"/>
+      <circle cx="44" cy="46" r="14" fill="#4ade80" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="74" cy="46" r="14" fill="#fde047" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="104" cy="46" r="14" fill="#4ade80" stroke="#2e1065" stroke-width="4"/>
+      <circle cx="70" cy="44" r="2.4" fill="#2e1065"/><circle cx="78" cy="44" r="2.4" fill="#2e1065"/>
+      <path d="M70 50 Q74 55 78 50" fill="none" stroke="#2e1065" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
 
     <div class="badge-row">
-      <span class="badge">🌱 IPA SMP Kelas IX</span>
-      <span class="badge">🔍 Discovery Learning</span>
+      <span class="badge">🫛 IPA SMP Kelas IX</span>
+      <span class="badge">💜 Discovery Learning</span>
       <span class="badge">✨ Mindful · Meaningful · Joyful</span>
     </div>
     <h1>Petualangan Hukum Mendel!</h1>
-    <p>Yuk bongkar rahasia kacang ercis bareng timmu lewat video pemantik, simulasi kartun Punnett, papan Padlet, dan kuis seru!</p>
+    <p>Eksplorasi rahasia kacang ercis ungu bareng timmu lewat Edpuzzle, simulasi Punnett yang bisa diklik, Padlet, dan kuis interaktif!</p>
   </header>
 
   <!-- NAVIGASI -->
@@ -630,9 +698,9 @@
     <div class="nav-inner">
       <a class="nav-link" href="#tahap1">🎬 1. Stimulus</a>
       <a class="nav-link" href="#tahap2">💡 2. Masalah</a>
-      <a class="nav-link" href="#tahap3">🧬 3–4. Simulasi</a>
+      <a class="nav-link" href="#tahap3">🫛 3–4. Simulasi</a>
       <a class="nav-link" href="#tahap5">🏆 5. Kuis</a>
-      <a class="nav-link" href="#tahap6">🌈 6. Refleksi</a>
+      <a class="nav-link" href="#tahap6">💜 6. Refleksi</a>
     </div>
   </nav>
 
@@ -643,9 +711,9 @@
       <div class="step-header">
         <div class="step-title-group">
           <div class="mascot-badge" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 48 48">
-              <rect x="6" y="10" width="36" height="28" rx="8" fill="#fff" stroke="#272343" stroke-width="3"/>
-              <polygon points="21,18 33,24 21,30" fill="#8b5cf6" stroke="#272343" stroke-width="2.5" stroke-linejoin="round"/>
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="6" y="10" width="36" height="28" rx="9" fill="#fff" stroke="#2e1065" stroke-width="3"/>
+              <polygon points="21,18 33,24 21,30" fill="#7c3aed" stroke="#2e1065" stroke-width="2.5" stroke-linejoin="round"/>
             </svg>
           </div>
           <h2>1. Pemberian Stimulus (Edpuzzle)</h2>
@@ -655,16 +723,16 @@
           <span class="tag peach">± 8 Menit</span>
         </div>
       </div>
-      <p class="subtitle">Tonton video WDK Edubio di Edpuzzle, perhatikan ke mana perginya biji hijau, lalu jawab pertanyaan tebak-tebakan yang muncul!</p>
+      <p class="subtitle">Tonton video WDK Edubio di Edpuzzle, amati biji yang seolah menghilang, lalu jawab pertanyaan prediksinya!</p>
 
       <div class="prompt-list">
         <div class="prompt-box">
           <strong>Misi Tebakan 1 · ~00:18</strong>
-          Menurut dugaanmu, kenapa warna hijau seolah "menghilang" di awal? Benar-benar hilang atau lagi ngumpet?
+          Kenapa warna hijau seolah "menghilang" pada keturunan awal? Benar-benar hilang atau masih tersembunyi?
         </div>
         <div class="prompt-box">
           <strong>Misi Tebakan 2 · ~00:55</strong>
-          Kalau warna &amp; bentuk biji disilangkan barengan, apakah sifatnya nempel terus atau bisa bikin kombinasi baru?
+          Kalau warna &amp; bentuk biji disilangkan bersamaan, apakah sifatnya selalu menempel atau bisa bikin kombinasi baru?
         </div>
       </div>
 
@@ -683,9 +751,9 @@
       <div class="step-header">
         <div class="step-title-group">
           <div class="mascot-badge mint" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 48 48">
-              <circle cx="24" cy="21" r="12" fill="#fde047" stroke="#272343" stroke-width="3"/>
-              <path d="M19 34h10M21 39h6" stroke="#272343" stroke-width="3" stroke-linecap="round"/>
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <circle cx="24" cy="21" r="12" fill="#e9d5ff" stroke="#2e1065" stroke-width="3"/>
+              <path d="M19 34h10M21 39h6" stroke="#2e1065" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
           <h2>2. Perumusan Masalah (Padlet)</h2>
@@ -695,10 +763,10 @@
           <span class="tag peach">± 8 Menit</span>
         </div>
       </div>
-      <p class="subtitle">Diskusi kilat bareng kelompokmu, lalu tempel 1 pertanyaan masalah paling keren di <strong>Kolom 1 Padlet</strong>!</p>
+      <p class="subtitle">Diskusikan video bersama kelompok, lalu tempel 1 rumusan masalah di <strong>Kolom 1 Padlet</strong>!</p>
 
       <div class="callout mint">
-        💬 <strong>Ide mulai:</strong> "Kenapa keturunan F₂ bisa muncul lagi sifat resesifnya?" atau "Gimana cara ngebuktiin rasio 9:3:3:1?"
+        💬 <strong>Contoh:</strong> "Kenapa keturunan F₂ bisa memunculkan lagi sifat resesif?" atau "Bagaimana rasio dihibrid terbentuk?"
       </div>
 
       <div class="btn-row">
@@ -713,23 +781,23 @@
       <div class="step-header">
         <div class="step-title-group">
           <div class="mascot-badge peach" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 48 48">
-              <circle cx="17" cy="24" r="10" fill="#fde047" stroke="#272343" stroke-width="3"/>
-              <circle cx="31" cy="24" r="10" fill="#4ade80" stroke="#272343" stroke-width="3"/>
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <circle cx="17" cy="24" r="10" fill="#fde047" stroke="#2e1065" stroke-width="3"/>
+              <circle cx="31" cy="24" r="10" fill="#4ade80" stroke="#2e1065" stroke-width="3"/>
             </svg>
           </div>
           <h2>3–4. Lab Simulasi Persilangan &amp; Data</h2>
         </div>
         <div class="tag-group">
-          <span class="tag pink">Joyful Lab</span>
+          <span class="tag">Joyful Lab</span>
           <span class="tag peach">± 26 Menit</span>
         </div>
       </div>
-      <p class="subtitle">Ganti-ganti induk kacang ercis di bawah, catat hasilnya di buku catatan tim, lalu hitung rasio &amp; persentasenya!</p>
+      <p class="subtitle">Ubah pasangan induk lalu <strong>klik kotak tabel Punnett</strong> untuk mengintip detail genotipe &amp; fenotipe kacang ercisnya!</p>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('mono', this)">🫛 Monohibrid (1 Sifat)</button>
-        <button class="tab-btn" onclick="switchTab('di', this)">🧬 Dihibrid (2 Sifat)</button>
+        <button class="tab-btn active" type="button" onclick="switchTab('mono', this)">🫛 Monohibrid (1 Sifat)</button>
+        <button class="tab-btn" type="button" onclick="switchTab('di', this)">🧬 Dihibrid (2 Sifat)</button>
       </div>
 
       <!-- MONOHIBRID -->
@@ -752,10 +820,14 @@
             </select>
           </div>
         </div>
-        <p style="font-size:0.9rem; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Info: <strong>K</strong> = Kuning (dominan), <strong>k</strong> = Hijau (resesif).
-        </p>
+
+        <div class="sim-helper-bar">
+          <span>Info: <strong>K</strong> = Kuning (dominan), <strong>k</strong> = Hijau (resesif).</span>
+          <button type="button" class="btn btn-outline" style="padding:6px 14px; font-size:0.84rem;" onclick="randomMono()">🎲 Acak Induk</button>
+        </div>
+
         <div class="punnett-wrap" id="monoTableWrap"></div>
+        <div class="cell-inspector" id="monoInspector"></div>
         <div class="result-grid" id="monoResults"></div>
       </div>
 
@@ -783,15 +855,19 @@
             </select>
           </div>
         </div>
-        <p style="font-size:0.9rem; font-weight:700; color:var(--muted); margin-bottom:6px;">
-          Info: <strong>B</strong> = Bulat, <strong>b</strong> = Keriput · <strong>K</strong> = Kuning, <strong>k</strong> = Hijau.
-        </p>
+
+        <div class="sim-helper-bar">
+          <span>Info: <strong>B</strong> = Bulat, <strong>b</strong> = Keriput · <strong>K</strong> = Kuning, <strong>k</strong> = Hijau.</span>
+          <button type="button" class="btn btn-outline" style="padding:6px 14px; font-size:0.84rem;" onclick="randomDi()">🎲 Acak Induk</button>
+        </div>
+
         <div class="punnett-wrap" id="diTableWrap"></div>
+        <div class="cell-inspector" id="diInspector"></div>
         <div class="result-grid" id="diResults"></div>
       </div>
 
-      <div class="callout peach">
-        📊 <strong>Misi Data (Tahap 4):</strong> Cocokkan rasio simulasi dengan dugaan awalmu, lalu kirim ke <strong>Padlet — Kolom 2</strong>.
+      <div class="callout">
+        📊 <strong>Misi Data (Tahap 4):</strong> Bandingkan rasio hasil simulasi dengan dugaan awalmu, lalu kirim ke <strong>Padlet — Kolom 2</strong>.
       </div>
       <div class="btn-row">
         <a id="padletBtn2" class="btn btn-sun" href="#" target="_blank" rel="noopener">
@@ -805,9 +881,9 @@
       <div class="step-header">
         <div class="step-title-group">
           <div class="mascot-badge lilac" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 48 48">
-              <path d="M14 11h20v11c0 6-4.5 10-10 10s-10-4-10-10V11z" fill="#fde047" stroke="#272343" stroke-width="3"/>
-              <path d="M19 36h10M24 32v4" stroke="#272343" stroke-width="3" stroke-linecap="round"/>
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <path d="M14 11h20v11c0 6-4.5 10-10 10s-10-4-10-10V11z" fill="#c084fc" stroke="#2e1065" stroke-width="3"/>
+              <path d="M19 36h10M24 32v4" stroke="#2e1065" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
           <h2>5. Pembuktian &amp; Kuis Seru</h2>
@@ -822,8 +898,8 @@
       <div id="quizContainer"></div>
 
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="checkQuiz()">🎉 Cek Skor &amp; Pembahasan</button>
-        <button class="btn btn-outline" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+        <button class="btn btn-primary" type="button" onclick="checkQuiz()">🎉 Cek Skor &amp; Pembahasan</button>
+        <button class="btn btn-outline" type="button" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
       </div>
       <div id="quizScoreBox"></div>
     </section>
@@ -833,8 +909,8 @@
       <div class="step-header">
         <div class="step-title-group">
           <div class="mascot-badge pink" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 48 48">
-              <path d="M24 38s-13-8.5-13-18a7.5 7.5 0 0 1 13-5 7.5 7.5 0 0 1 13 5c0 9.5-13 18-13 18z" fill="#f472b6" stroke="#272343" stroke-width="3" stroke-linejoin="round"/>
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <path d="M24 38s-13-8.5-13-18a7.5 7.5 0 0 1 13-5 7.5 7.5 0 0 1 13 5c0 9.5-13 18-13 18z" fill="#a855f7" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/>
             </svg>
           </div>
           <h2>6. Kesimpulan &amp; Refleksi</h2>
@@ -844,14 +920,14 @@
           <span class="tag peach">± 18 Menit</span>
         </div>
       </div>
-      <p class="subtitle">Buka kartu rahasia di bawah setelah simulasi selesai, lalu tulis kesimpulan &amp; perasaan belajarmu di <strong>Padlet — Kolom 3</strong>.</p>
+      <p class="subtitle">Buka kartu rahasia di bawah setelah simulasi selesai, lalu tulis kesimpulan &amp; refleksi di <strong>Padlet — Kolom 3</strong>.</p>
 
       <details>
         <summary>✨ Kartu Rahasia Hukum Mendel (Klik Setelah Simulasi)</summary>
         <div class="details-body">
           <p style="margin-bottom:8px;">🫛 <strong>Hukum I Mendel (Segregasi Bebas):</strong> Pasangan alel memisah saat gamet terbentuk. Persilangan <code>Kk × Kk</code> → genotipe <strong>1:2:1</strong>, fenotipe <strong>3:1</strong>.</p>
           <p style="margin-bottom:8px;">🧬 <strong>Hukum II Mendel (Asortasi Bebas):</strong> Alel dua sifat beda bergabung bebas. Persilangan <code>BbKk × BbKk</code> → fenotipe <strong>9:3:3:1</strong>.</p>
-          <p>💡 <strong>Ingat:</strong> Huruf besar = dominan, huruf kecil = resesif. <em>Genotipe</em> = kode gen, <em>fenotipe</em> = wujud yang terlihat.</p>
+          <p>💜 <strong>Ingat:</strong> Huruf besar = dominan, huruf kecil = resesif. <em>Genotipe</em> = kode gen, <em>fenotipe</em> = wujud yang terlihat.</p>
         </div>
       </details>
 
@@ -865,13 +941,13 @@
   </main>
 
   <footer>
-    🌱 Portal Petualangan Hukum Mendel · IPA Kelas IX · Ikrima Amini
+    🫛 Portal Petualangan Hukum Mendel · Nuansa Ungu IPA Kelas IX · Ikrima Amini
   </footer>
 
   <script>
     const CONFIG = {
-      edpuzzleUrl:"https://edpuzzle.com/media/6b2321db730edee69c0e06b7/",
-      padletUrl: "https://padlet.com/ikrimaamini97/hukum-mendel-ipa-smp-s026ggkbx4zo7qiqefxr/
+      edpuzzleUrl: "https://edpuzzle.com/media/6b2321db730edee69c0e06b7",
+      padletUrl:   "https://padlet.com/ikrimaamini97/hukum-mendel-ipa-smp-s026ggkbx4zo7qiqefxr"
     };
 
     document.getElementById("edpuzzleBtn").href = CONFIG.edpuzzleUrl;
@@ -882,18 +958,20 @@
     function peaSvg(isYellow, isRound) {
       const fill = isYellow ? "#fde047" : "#4ade80";
       if (isRound) {
-        return `<svg class="pea-svg" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="15" fill="${fill}" stroke="#272343" stroke-width="3"/>
-          <circle cx="15" cy="18" r="2.2" fill="#272343"/>
-          <circle cx="25" cy="18" r="2.2" fill="#272343"/>
-          <path d="M16 24 Q20 28 24 24" fill="none" stroke="#272343" stroke-width="2.3" stroke-linecap="round"/>
+        return `<svg class="pea-svg" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="16" fill="${fill}" stroke="#2e1065" stroke-width="3.2"/>
+          <circle cx="16.5" cy="19.5" r="2.4" fill="#2e1065"/>
+          <circle cx="27.5" cy="19.5" r="2.4" fill="#2e1065"/>
+          <circle cx="17.3" cy="18.6" r="0.9" fill="#fff"/>
+          <circle cx="28.3" cy="18.6" r="0.9" fill="#fff"/>
+          <path d="M17.5 26 Q22 31 26.5 26" fill="none" stroke="#2e1065" stroke-width="2.5" stroke-linecap="round"/>
         </svg>`;
       }
-      return `<svg class="pea-svg" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M9 14 Q14 7 21 11 Q29 6 33 15 Q36 24 29 31 Q21 36 13 30 Q6 23 9 14 Z" fill="${fill}" stroke="#272343" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="15" cy="19" r="2.2" fill="#272343"/>
-        <circle cx="25" cy="19" r="2.2" fill="#272343"/>
-        <path d="M16 25 Q20 22 24 25" fill="none" stroke="#272343" stroke-width="2.3" stroke-linecap="round"/>
+      return `<svg class="pea-svg" viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M9 15 Q15 7 23 12 Q32 6 36 16 Q40 26 32 34 Q23 40 14 33 Q6 25 9 15 Z" fill="${fill}" stroke="#2e1065" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="17" cy="21" r="2.4" fill="#2e1065"/>
+        <circle cx="27" cy="21" r="2.4" fill="#2e1065"/>
+        <path d="M17.5 28 Q22 24.5 26.5 28" fill="none" stroke="#2e1065" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`;
     }
 
@@ -909,6 +987,30 @@
       return a === a.toUpperCase() ? a + b : b + a;
     }
 
+    let monoCellsData = [];
+    let diCellsData = [];
+
+    function inspectCell(type, idx, el) {
+      const wrapId = type === "mono" ? "monoTableWrap" : "diTableWrap";
+      const inspectorId = type === "mono" ? "monoInspector" : "diInspector";
+      const dataArr = type === "mono" ? monoCellsData : diCellsData;
+      const item = dataArr[idx];
+      if (!item) return;
+
+      document.querySelectorAll(`#${wrapId} td.cell-btn`).forEach(td => td.classList.remove("active-cell"));
+      if (el) el.classList.add("active-cell");
+
+      const insp = document.getElementById(inspectorId);
+      insp.classList.add("show");
+      insp.innerHTML = `
+        ${peaSvg(item.isYellow, item.isRound)}
+        <div>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.05rem;">Kotak ${item.gametA} × ${item.gametB} → Genotipe <code>${item.geno}</code> (${item.pheno})</div>
+          <div style="font-size:0.88rem; color:var(--muted);">${item.note}</div>
+        </div>
+      `;
+    }
+
     function runMono() {
       const p1 = document.getElementById("monoP1").value;
       const p2 = document.getElementById("monoP2").value;
@@ -916,22 +1018,32 @@
       const g2 = [p2[0], p2[1]];
       const genoCounts = {};
       const phenoCounts = { "Kuning": 0, "Hijau": 0 };
+      monoCellsData = [];
 
       let html = `<table class="punnett"><thead><tr><th>Gamet</th><th>${g2[0]}</th><th>${g2[1]}</th></tr></thead><tbody>`;
+      let idx = 0;
       for (const a of g1) {
         html += `<tr><td class="gamete-col">${a}</td>`;
         for (const b of g2) {
           const geno = sortAllelePair(a, b);
           const isYellow = geno.includes("K");
           const pheno = isYellow ? "Kuning" : "Hijau";
+          const note = geno === "KK"
+            ? "Homozigot dominan (kuning murni)."
+            : geno === "Kk"
+              ? "Heterozigot (K menutupi k, tetap kuning)."
+              : "Homozigot resesif (muncul warna hijau).";
+          monoCellsData.push({ gametA: a, gametB: b, geno, isYellow, isRound: true, pheno, note });
           genoCounts[geno] = (genoCounts[geno] || 0) + 1;
           phenoCounts[pheno]++;
-          html += `<td>${peaSvg(isYellow, true)}<strong>${geno}</strong><br><small>${pheno}</small></td>`;
+          html += `<td class="cell-btn" role="button" tabindex="0" onclick="inspectCell('mono', ${idx}, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectCell('mono', ${idx}, this);}">${peaSvg(isYellow, true)}<strong>${geno}</strong><br><small>${pheno}</small></td>`;
+          idx++;
         }
         html += `</tr>`;
       }
       html += `</tbody></table>`;
       document.getElementById("monoTableWrap").innerHTML = html;
+      document.getElementById("monoInspector").classList.remove("show");
 
       let genoHtml = `<div class="result-card"><h3>🧬 Rasio Genotipe</h3>`;
       Object.entries(genoCounts).forEach(([k, v]) => {
@@ -945,6 +1057,13 @@
       });
       phenoHtml += `</div>`;
       document.getElementById("monoResults").innerHTML = genoHtml + phenoHtml;
+    }
+
+    function randomMono() {
+      const opts = ["KK", "Kk", "kk"];
+      document.getElementById("monoP1").value = opts[Math.floor(Math.random() * opts.length)];
+      document.getElementById("monoP2").value = opts[Math.floor(Math.random() * opts.length)];
+      runMono();
     }
 
     function getDihybridGametes(genotype) {
@@ -961,11 +1080,13 @@
       const g1 = getDihybridGametes(p1);
       const g2 = getDihybridGametes(p2);
       const phenoCounts = { "Bulat Kuning": 0, "Bulat Hijau": 0, "Keriput Kuning": 0, "Keriput Hijau": 0 };
+      diCellsData = [];
 
       let html = `<table class="punnett"><thead><tr><th>Gamet</th>`;
       g2.forEach(gam => html += `<th>${gam}</th>`);
       html += `</tr></thead><tbody>`;
 
+      let idx = 0;
       for (const a of g1) {
         html += `<tr><td class="gamete-col">${a}</td>`;
         for (const b of g2) {
@@ -975,20 +1096,31 @@
           const isRound = bPair.includes("B");
           const isYellow = kPair.includes("K");
           const pheno = `${isRound ? "Bulat" : "Keriput"} ${isYellow ? "Kuning" : "Hijau"}`;
+          const note = `Bentuk: ${isRound ? "Bulat (dominan)" : "Keriput (resesif)"} · Warna: ${isYellow ? "Kuning (dominan)" : "Hijau (resesif)"}.`;
+          diCellsData.push({ gametA: a, gametB: b, geno, isYellow, isRound, pheno, note });
           phenoCounts[pheno]++;
-          html += `<td>${peaSvg(isYellow, isRound)}<strong>${geno}</strong><br><small style="font-size:0.72rem;">${pheno}</small></td>`;
+          html += `<td class="cell-btn" role="button" tabindex="0" onclick="inspectCell('di', ${idx}, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectCell('di', ${idx}, this);}">${peaSvg(isYellow, isRound)}<strong>${geno}</strong><br><small style="font-size:0.72rem;">${pheno}</small></td>`;
+          idx++;
         }
         html += `</tr>`;
       }
       html += `</tbody></table>`;
       document.getElementById("diTableWrap").innerHTML = html;
+      document.getElementById("diInspector").classList.remove("show");
 
-      let phenoHtml = `<div class="result-card" style="grid-column: 1 / -1;"><h3>🌈 Rasio Fenotipe Keturunan (dari 16)</h3>`;
+      let phenoHtml = `<div class="result-card" style="grid-column: 1 / -1;"><h3>💜 Rasio Fenotipe Keturunan (dari 16)</h3>`;
       Object.entries(phenoCounts).forEach(([k, v]) => {
         if (v > 0) phenoHtml += `<div class="result-item"><span>${k}</span><span>${v}/16 (${(v/16*100).toFixed(1)}%)</span></div>`;
       });
       phenoHtml += `</div>`;
       document.getElementById("diResults").innerHTML = phenoHtml;
+    }
+
+    function randomDi() {
+      const opts = ["BBKK", "BbKk", "BBkk", "bbKK", "bbkk"];
+      document.getElementById("diP1").value = opts[Math.floor(Math.random() * opts.length)];
+      document.getElementById("diP2").value = opts[Math.floor(Math.random() * opts.length)];
+      runDi();
     }
 
     const quizData = [
@@ -1056,6 +1188,6 @@
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_content)
 
-print("Selesai! Ukuran:", len(html_content))</pre>
+print("OK:", len(html_content))</pre>
         </body>
     </html>
